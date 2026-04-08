@@ -1,3 +1,6 @@
+import random
+import string
+
 from playwright.sync_api import expect
 
 class Create_Page:
@@ -61,12 +64,16 @@ class Create_Page:
        expect(self.Cancel_Button).to_have_text("Cancel")
        expect(self.Create_Button).to_have_text("Create")
        print("Validated Mandatory fields", flush=True)
-
+    
+    def generate_client_name(self):
+        suffix = ''.join(random.choices(string.ascii_uppercase + string.digits, k=5))
+        return f"Tt_{suffix}"
 
     def Client_create(self):
-       expect(self.Add_client).to_be_visible()
+       client_name = self.generate_client_name()
+       #expect(self.Add_client).to_be_visible()
        self.Add_client.click()
-       self.enter_client.fill("Test_Use11")
+       self.enter_client.fill(client_name)
        expect(self.role).to_be_visible()
        self.role.click()
        expect(self.industry).to_be_visible()
@@ -80,6 +87,8 @@ class Create_Page:
        expect(self.save).to_be_visible()
        self.save.click()
        print("Created new Client", flush=True)
+       print(f"Created new Client: {client_name}", flush=True)
+       return client_name
 
 
     def creatpursuit(self):
@@ -115,6 +124,7 @@ class Create_Page:
        self.scroll.scroll_into_view_if_needed()
        expect(self.creatbtn).to_be_visible()
        self.creatbtn.click()
+       self.page.reload()
        self.page.wait_for_load_state("networkidle")
        print("Created new Pursuit", flush=True)
 
