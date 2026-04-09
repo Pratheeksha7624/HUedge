@@ -71,7 +71,6 @@ class Create_Page:
 
     def Client_create(self):
        client_name = self.generate_client_name()
-       #expect(self.Add_client).to_be_visible()
        self.Add_client.click()
        self.enter_client.fill(client_name)
        expect(self.role).to_be_visible()

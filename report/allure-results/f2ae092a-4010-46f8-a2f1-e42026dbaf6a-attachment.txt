@@ -1,0 +1,9 @@
+Verified the dashboard
+Total cards: 6
+Card 1: All263
+Card 2: New129
+Card 3: In Progress44
+Card 4: Cancelled69
+Card 5: Won17
+Card 6: Deferred04
+Verified the menu
